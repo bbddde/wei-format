@@ -1,0 +1,9 @@
+[package]
+name = "wei-format"
+version = "0.1.0"
+edition = "2021"
+authors = ["bbddde"]
+license = "MIT"
+description = "Exact integer formatter for wei amounts"
+
+[dependencies]
