@@ -17,6 +17,9 @@ where
         Some(value) => value,
         None => return Err(format!("{USAGE}\nprogram: {program}")),
     };
+    if input == "-h" || input == "--help" {
+        return Ok(USAGE.to_string());
+    }
     if let Some(extra) = args.next() {
         return Err(format!("unexpected argument: {extra}\n{USAGE}"));
     }
@@ -45,6 +48,18 @@ mod tests {
     fn formats_cli_argument() {
         let args = vec!["weifmt".to_string(), "1234500000000000000".to_string()];
         assert_eq!(run(args).unwrap(), "1.2345");
+    }
+
+    #[test]
+    fn help_prints_usage() {
+        let args = vec!["weifmt".to_string(), "--help".to_string()];
+        assert_eq!(run(args).unwrap(), USAGE);
+    }
+
+    #[test]
+    fn short_help_prints_usage() {
+        let args = vec!["weifmt".to_string(), "-h".to_string()];
+        assert_eq!(run(args).unwrap(), USAGE);
     }
 
     #[test]
